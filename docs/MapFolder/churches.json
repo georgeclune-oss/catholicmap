@@ -1,19 +1,17 @@
-var json_churches = {
-  "type": "FeatureCollection",
-  "name": "churches",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "name": "Test Church",
-        "parish": "Dingle",
-        "diocese": "Kerry",
-        "county": "Kerry"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [-10.271033, 52.141633]
-      }
-    }
-  ]
-};
+[
+  {
+    "name": "Test Church",
+    "lat": 52.141633,
+    "lon": -10.271033
+  },
+  {
+    "name": "Church of the Holy Cross",
+    "lat": 53.349800,
+    "lon": -6.260300
+  },
+  {
+    "name": "Saint Patrick's Church",
+    "lat": 54.349800,
+    "lon": -6.652700
+  }
+]
