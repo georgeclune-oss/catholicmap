@@ -1,9 +1,35 @@
-[
-  {
-    "name": "Star of the Sea",
-    "lat": 52.90187222925898,
-    "lon": -6.0501654030049465,
-    "diocese": "Dublin",
-    "parish": "Kilbride"
-  }
-]
+var json_churches = {
+    "type": "FeatureCollection",
+    "name": "churches",
+    "features": [
+
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "test church",
+                "parish": "Dingle",
+                "diocese": "Kerry",
+                "county": "Kerry"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-10.271033, 52.141633]
+            }
+        },
+
+        {
+            "type": "Feature",
+            "properties": {
+                "name": "Church of the Holy Cross",
+                "parish": "Example Parish",
+                "diocese": "Dublin",
+                "county": "Dublin"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [-6.260300, 53.349800]
+            }
+        }
+
+    ]
+};
