@@ -1,32 +1,19 @@
 var json_churches = {
-    "type": "FeatureCollection",
-    "name": "churches",
-    "features": [
-        {
-            "type": "Feature",
-            "properties": {
-                "name": "Test Church",
-                "parish": "Dingle",
-                "diocese": "Kerry",
-                "county": "Kerry"
-            },
-            "geometry": {
-                "type": "Point",
-                "coordinates": [-10.271033, 52.141633]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "name": "Church of the Holy Cross",
-                "parish": "Example Parish",
-                "diocese": "Dublin",
-                "county": "Dublin"
-            },
-            "geometry": {
-                "type": "Point",
-                "coordinates": [-6.260300, 53.349800]
-            }
-        }
-    ]
+  "type": "FeatureCollection",
+  "name": "churches",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Church",
+        "parish": "Dingle",
+        "diocese": "Kerry",
+        "county": "Kerry"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-10.271033, 52.141633]
+      }
+    }
+  ]
 };
