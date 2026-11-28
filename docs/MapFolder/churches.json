@@ -6,7 +6,7 @@ var json_churches = {
         {
             "type": "Feature",
             "properties": {
-                "name": "test church",
+                "name": "Test Church",
                 "parish": "Dingle",
                 "diocese": "Kerry",
                 "county": "Kerry"
