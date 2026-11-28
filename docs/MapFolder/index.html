@@ -323,7 +323,21 @@ function getMarkerOutline(feature, state) {
 map.createPane('pane_Churches_3');
 map.getPane('pane_Churches_3').style.zIndex = 403;
 map.getPane('pane_Churches_3').style['mix-blend-mode'] = 'normal';
-
+json_Churches_3.features.push( // THIS IS THE ADDED CHURCH BLOCK
+    {
+        "type": "Feature",
+        "properties": {
+            "fid": "manual_1",
+            "name": "Test Church",
+            "parish_min": "Dingle",
+            "diocese_min": "Kerry"
+        },
+        "geometry": {
+            "type": "Point",
+            "coordinates": [-10.271033, 52.141633]
+        }
+    }
+); // THIS IS THE END OF THE END OF THE ADDED CHURCH BLOCK RIZZ OHIO
 var layer_Churches_3 = new L.geoJson(json_Churches_3, {
     attribution: '',
     interactive: true,
