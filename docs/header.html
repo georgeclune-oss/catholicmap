@@ -38,11 +38,7 @@ h1, h2, h3 {
     z-index: 999;
 }
 
-.left-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
+
 
 .vatican-logo {
     height: 55px;
@@ -98,46 +94,12 @@ nav {
 
 
 
-.nav-left {
-    flex: 1; 
-}
-
-.nav-right {
-    flex: 1; 
-}
 
 
 
 
 
 
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: 600;
-    transition: 0.2s;
-    position: relative;
-}
-
-nav a:hover {
-    opacity: 0.7;
-}
-    nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0%;
-    height: 2px;
-    background: white;
-    transition: 0.3s ease;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
 
   
 
@@ -189,33 +151,10 @@ footer {
         <a href="index.html" class="site-title">ATLAS ECCLESIAE - MAP OF CATHOLIC CHURCHES IRELAND</a>
     </div>
 
-    <div class="search-container">
-        <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="Search..."
-            onkeydown="if (event.key === 'Enter') performSearch()"
-        >
-    </div>
-
-</div>
-
-    <nav>
-    <div class="nav-left"></div> <!-- empty -->
-   <div class="nav-right">
-        
-       
-    </div>
-
-    <div class="nav-left"></div>
-    <div class="nav-right">
-  
-    <a href="ireland.html" style="margin-left: 25px;">Ireland</a>
-</div>
+   
 
 
-</nav>
+
 
 </div>
 
