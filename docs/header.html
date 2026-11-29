@@ -12,11 +12,7 @@ h1, h2, h3 {
     color: #E8DC00;
     font-weight: 700;
 }
-.left-header {
-    display: flex;
-    align-items: center;
-    gap: 12px; /* space between logo and text */
-}
+
 
 .vatican-logo {
     height: 50px;     /* change size here */
@@ -26,18 +22,14 @@ h1, h2, h3 {
 .header-container {
     background: #E8DC00;
     color: white;
-    padding: 20px 30px;
+    padding: 18px 30px;
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    text-align: center;
-position: relative;   /* <— THIS makes it stay at the top */
-    top: 0; 
-width: 100%; 
-z-index: 999;
-}
 
+    width: 100%;
+    box-sizing: border-box;
+}
 
 .header-wrapper {
     position: fixed;
@@ -45,6 +37,30 @@ z-index: 999;
     width: 100%;
     z-index: 999;
 }
+
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vatican-logo {
+    height: 55px;
+    width: auto;
+}
+
+.site-title {
+    font-size: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+    letter-spacing: .5px;
+}
+
+nav{
+    display:none;
+}
+
 
 
 
