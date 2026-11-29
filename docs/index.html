@@ -44,13 +44,14 @@ html,body{
     width:90%;
     max-width:1000px;
     text-align:center;
+    z-index:100;
 }
 
 .hero-text h1{
     color:#E8DC7A;
     font-size:4rem;
     margin-bottom:20px;
-    text-shadow:0 3px 10px rgba(0,0,0,.4);
+    text-shadow:0 3px 10px rgba(0,0,0,.6);
 }
 
 .hero-text p{
@@ -58,7 +59,7 @@ html,body{
     font-size:1.25rem;
     line-height:1.8;
     margin-bottom:30px;
-    text-shadow:0 2px 6px rgba(0,0,0,.4);
+    text-shadow:0 2px 6px rgba(0,0,0,.6);
 }
 
 .button{
@@ -251,8 +252,11 @@ setInterval(() => {
 
 <section class="hero">
 
-    <img id="heroImage" src="picture1.jpg"
-        alt="Catholic Church">
+    <img id="heroImage"
+         src="picture1.jpg"
+         alt="Catholic Church">
+
+    <div class="hero-text">
 
         <h1>
             Map of all Catholic Churches on the Island of Ireland
