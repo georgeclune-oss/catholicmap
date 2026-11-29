@@ -1,34 +1,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 body {
     margin: 0;
     font-family: Montserrat, sans-serif;
     background: #FFFEE8;
- padding-top: 90px;
+    padding-top: 85px;
 }
 
 h1, h2, h3 {
     color: #E8DC00;
     font-weight: 700;
-}
-
-
-.vatican-logo {
-    height: 50px;     /* change size here */
-    width: auto;
-}
-
-.header-container {
-    background: #E8DC00;
-    color: white;
-    padding: 18px 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    box-sizing: border-box;
 }
 
 .header-wrapper {
@@ -38,7 +21,22 @@ h1, h2, h3 {
     z-index: 999;
 }
 
+.header-container {
+    background: #E8DC00;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
 
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
 .vatican-logo {
     height: 55px;
@@ -48,83 +46,37 @@ h1, h2, h3 {
 .site-title {
     font-size: 30px;
     font-weight: 700;
+    letter-spacing: 0.5px;
     text-decoration: none;
     color: white;
-    letter-spacing: .5px;
+    text-align: center;
 }
-
-nav{
-    display:none;
-}
-
-
-
-
-.site-title {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-decoration: none;   /* removes underline */
-    color: white;            /* removes link color */
-}
-
-
-
-
-
-nav {
-    width: 100%;
-    background: #C9BF00;
-    color: white;
-
-   padding: 5px;
-   padding-left: 60px;
-    display: flex;
-    justify-content: space-between; /* ← MATCH HEADER */
-    align-items: center;
-
-    box-sizing: border-box;
-
-    position: fixed;
-    position: sticky;
-    top: 0; /* attaches nav to the header */
-    left: 0;
-    z-index: 998;
-}
-
-
-
-
-
-
-
-
-
-
-  
 
 /* MOBILE */
+
 @media (max-width: 700px) {
 
+    body {
+        padding-top: 70px;
+    }
+
     .header-container {
-        flex-direction: row; /* keep title + search bar side-by-side */
-        justify-content: space-between; /* title left, search right */
-        align-items: center;
-        padding: 15px 20px;
-        gap: 10px;
-        text-align: left;
+        padding: 15px;
     }
 
-    .search-input {
-        width: 140px; /* fits on mobile */
-        max-width: 200px;
+    .site-title {
+        font-size: 18px;
     }
 
-   
+    .vatican-logo {
+        height: 40px;
+    }
+
 }
-html, body {
+
+html,
+body {
     height: 100%;
-    margin: 0;
 }
 
 .page-wrapper {
@@ -134,27 +86,29 @@ html, body {
 }
 
 footer {
-    margin-top: auto; /* pushes footer to bottom */
+    margin-top: auto;
     background: #002F61;
     color: white;
     text-align: center;
     padding: 20px;
 }
 
-
 </style>
-<div class="header-wrapper">
-<div class="header-container">
 
-    <div class="left-header">
-        <img src="coat.jpg" class="vatican-logo">
-        <a href="index.html" class="site-title">ATLAS ECCLESIAE - MAP OF CATHOLIC CHURCHES IRELAND</a>
+<div class="header-wrapper">
+
+    <div class="header-container">
+
+        <div class="left-header">
+
+            <img src="coat.jpg" class="vatican-logo" alt="Coat of Arms">
+
+            <a href="index.html" class="site-title">
+                ATLAS ECCLESIAE - MAP OF CATHOLIC CHURCHES IRELAND
+            </a>
+
+        </div>
+
     </div>
 
-   
-
-
-
-
 </div>
-
