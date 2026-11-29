@@ -323,21 +323,21 @@ function getMarkerOutline(feature, state) {
 map.createPane('pane_Churches_3');
 map.getPane('pane_Churches_3').style.zIndex = 403;
 map.getPane('pane_Churches_3').style['mix-blend-mode'] = 'normal';
-json_Churches_3.features.push( // THIS IS THE ADDED CHURCH BLOCK
+json_Churches_3.features.push( ////////////////////////////////////////////////////////////////////////////////////////////////////////////////// THIS IS THE ADDED CHURCH BLOCK
     {
         "type": "Feature",
         "properties": {
             "fid": "manual_1",
-            "name": "Test Church",
-            "parish_min": "Ohio",
-            "diocese_min": "Kerry"
+            "name": "Star of the Sea",
+            "parish_min": "Kilbride-Barndarrig-Brittas Bay",
+            "diocese_min": "Dublin"
         },
         "geometry": {
             "type": "Point",
-            "coordinates": [-10.271033, 52.141633]
+            "coordinates": [-6.050639, 52.902139] 
         }
     }
-); // THIS IS THE END OF THE END OF THE ADDED CHURCH BLOCK RIZZ OHIO
+); /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////// THIS IS THE END OF THE END OF THE ADDED CHURCH BLOCK RIZZ OHIO
 var layer_Churches_3 = new L.geoJson(json_Churches_3, {
     attribution: '',
     interactive: true,
