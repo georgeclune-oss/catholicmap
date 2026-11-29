@@ -57,26 +57,8 @@ z-index: 999;
 }
 
 
-/* SEARCH BAR */
-.search-container {
-    display: flex;
-    align-items: center;
-}
 
-.search-input {
-    width: 180px;
-    padding: 8px 12px;
-    border-radius: 20px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    font-family: Montserrat, sans-serif;
-    transition: width 0.3s ease;
-}
 
-.search-input:focus {
-    width: 260px;
-}
 
 nav {
     width: 100%;
@@ -160,10 +142,7 @@ nav a:hover::after {
         max-width: 200px;
     }
 
-    nav {
-        justify-content: flex-end; /* keep nav under search bar */
-        padding: 12px 40px; /* reduce huge padding */
-    }
+   
 }
 html, body {
     height: 100%;
@@ -224,11 +203,3 @@ footer {
 
 </div>
 
-<script>
-function performSearch() {
-    const query = document.getElementById("searchInput").value.trim();
-    if (query.length > 0) {
-        window.location.href = `https://www.bing.com/search?q=site:georgeclune-oss.github.io/website+${encodeURIComponent(query)}`;
-    }
-}
-</script>
