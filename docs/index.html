@@ -213,7 +213,36 @@ html,body{
 
 </style>
 </head>
+<script>
 
+const images = [
+    "picture1.jpg",
+    "picture2.jpg",
+    "picture3.jpg",
+    "picture4.jpg",
+    "picture5.jpg",
+    "picture6.jpg",
+    "picture7.jpg",
+    "picture8.jpg",
+    "picture9.jpg",
+    "picture10.jpg"
+];
+
+let current = 0;
+
+setInterval(() => {
+
+    current++;
+
+    if(current >= images.length){
+        current = 0;
+    }
+
+    document.getElementById("heroImage").src = images[current];
+
+}, 5000);
+
+</script>
 <body>
 
 <div id="header"></div>
@@ -222,9 +251,8 @@ html,body{
 
 <section class="hero">
 
-    <img src="picture.jpg" alt="Catholic Church">
-
-    <div class="hero-text">
+    <img id="heroImage" src="picture1.jpg"
+        alt="Catholic Church">
 
         <h1>
             Map of all Catholic Churches on the Island of Ireland
