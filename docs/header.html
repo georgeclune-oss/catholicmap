@@ -6,7 +6,7 @@ body {
     margin: 0;
     font-family: Montserrat, sans-serif;
     background: #FFFEE8;
-    padding-top: 85px;
+    padding-top: 115px;
 }
 
 h1, h2, h3 {
@@ -21,13 +21,15 @@ h1, h2, h3 {
     z-index: 999;
 }
 
+/* MAIN HEADER */
+
 .header-container {
     background: #E8DC00;
     color: white;
     padding: 18px 30px;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: flex-start;
     width: 100%;
     box-sizing: border-box;
 }
@@ -44,12 +46,19 @@ h1, h2, h3 {
 }
 
 .site-title {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-decoration: none;
     color: white;
-    text-align: center;
+}
+
+/* LOWER BAR */
+
+nav {
+    background: #C9BF00;
+    height: 32px;
+    width: 100%;
 }
 
 /* MOBILE */
@@ -57,11 +66,7 @@ h1, h2, h3 {
 @media (max-width: 700px) {
 
     body {
-        padding-top: 70px;
-    }
-
-    .header-container {
-        padding: 15px;
+        padding-top: 95px;
     }
 
     .site-title {
@@ -72,17 +77,9 @@ h1, h2, h3 {
         height: 40px;
     }
 
-}
-
-html,
-body {
-    height: 100%;
-}
-
-.page-wrapper {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
+    nav {
+        height: 25px;
+    }
 }
 
 footer {
@@ -101,7 +98,9 @@ footer {
 
         <div class="left-header">
 
-            <img src="coat.jpg" class="vatican-logo" alt="Coat of Arms">
+            <img src="coat.jpg"
+                 class="vatican-logo"
+                 alt="Coat of Arms">
 
             <a href="index.html" class="site-title">
                 ATLAS ECCLESIAE - MAP OF CATHOLIC CHURCHES IRELAND
@@ -110,5 +109,7 @@ footer {
         </div>
 
     </div>
+
+    <nav></nav>
 
 </div>
