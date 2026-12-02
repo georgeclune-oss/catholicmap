@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEP VOYAGE — Planetary Survey</title>
+<style>
+:root{--cyan:#83e9f2;--blue:#4da6c8;--gold:#e5c88a;--panel:rgba(7,15,25,.82);--line:rgba(130,218,235,.25);--muted:#91a9b8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02050b;color:#eaf5f8;font-family:Inter,Segoe UI,Arial,sans-serif}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.5) 100%)}
+#cockpit{position:fixed;inset:0;pointer-events:none;border:1px solid rgba(125,201,220,.13)}
+#cockpit:before{content:"";position:absolute;left:0;right:0;bottom:-5vh;height:19vh;background:linear-gradient(180deg,transparent,rgba(2,7,13,.85) 45%,#02060c);clip-path:polygon(0 100%,0 60%,14% 35%,31% 22%,50% 16%,69% 22%,86% 35%,100% 60%,100% 100%)}
+#topbar{position:fixed;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font-size:11px;letter-spacing:.28em;color:var(--cyan);font-weight:700}.subbrand{font-size:10px;color:#8296a6;letter-spacing:.16em;margin-top:6px}
+.status{font-size:10px;letter-spacing:.16em;color:#a8c0cb;text-align:right}.status strong{color:var(--cyan);font-weight:600}
+.panel{position:fixed;background:linear-gradient(145deg,rgba(10,22,34,.91),rgba(4,10,18,.82));border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.25);border-radius:8px}
+#planetPanel{left:26px;top:105px;width:280px;padding:19px}
+.eyebrow{font-size:9px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+#planetName{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:8px 0 3px;color:#f2f5ef}
+#planetType{font-size:10px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.rule{height:1px;background:var(--line);margin:15px 0}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px 10px}
+.stat label{display:block;color:#8099a8;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.stat strong{font-size:13px;font-weight:500;color:#e6f0f2}
+#description{font-size:11px;line-height:1.55;color:#a9bdc6;margin-top:15px}
+#rightPanel{right:26px;top:105px;width:230px;padding:17px}
+.panelTitle{font-size:10px;letter-spacing:.18em;color:var(--cyan);margin-bottom:13px}
+button{font:inherit;color:#e8f4f6;cursor:pointer;border:1px solid rgba(131,233,242,.3);background:rgba(45,105,125,.15);border-radius:4px;padding:10px 12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:.18s}
+button:hover{background:rgba(68,164,188,.28);border-color:var(--cyan);transform:translateY(-1px)}
+button.primary{background:rgba(60,151,174,.27);border-color:rgba(131,233,242,.65)}
+button.gold{border-color:rgba(229,200,138,.5);color:var(--gold);background:rgba(130,100,47,.12)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.actions{display:grid;gap:8px}
+.smallnote{font-size:9px;line-height:1.5;color:#829aa8;margin-top:12px}
+#bottom{position:fixed;left:26px;right:26px;bottom:20px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#mission{font-size:10px;letter-spacing:.1em;color:#a8bdc6;max-width:380px;line-height:1.6}
+#mission b{color:var(--cyan);font-weight:500}
+#controls{display:flex;gap:8px;pointer-events:auto}
+#profile{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,calc(100vw - 32px));padding:25px;z-index:5}
+#profile h2{font:26px Georgia,serif;font-weight:400;margin:8px 0 5px}
+#profile p{font-size:11px;line-height:1.6;color:#9eb3bd}
+input{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:4px;padding:12px;color:#effcff;font:13px inherit;outline:none;margin:9px 0 14px}
+input:focus{border-color:var(--cyan)}
+#catalogue{position:fixed;inset:0;background:rgba(0,4,10,.68);backdrop-filter:blur(7px);z-index:4;display:none;align-items:center;justify-content:center;padding:20px}
+#catalogueBox{width:min(650px,100%);max-height:80vh;overflow:auto;padding:22px}
+#catalogueHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#catalogueHeader h2{font:25px Georgia,serif;font-weight:400;margin:0}
+.savedItem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.savedItem strong{display:block;font:17px Georgia,serif}.savedItem small{display:block;color:#91a8b4;font-size:9px;letter-spacing:.1em;margin-top:5px}
+.savedItem .itemActions{display:flex;gap:6px;flex-shrink:0}
+.savedItem button{padding:8px;font-size:9px}
+.empty{font-size:12px;color:#92a8b5;padding:20px 0}
+#toast{position:fixed;left:50%;top:75px;transform:translate(-50%,-10px);opacity:0;transition:.25s;background:rgba(7,20,29,.92);border:1px solid var(--line);padding:10px 16px;border-radius:4px;font-size:10px;letter-spacing:.1em;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#scanline{position:fixed;inset:0;pointer-events:none;opacity:0;background:linear-gradient(transparent 48%,rgba(110,235,255,.15) 50%,transparent 52%);background-size:100% 8px}
+#scanline.active{animation:scan .8s ease-out}@keyframes scan{0%{opacity:0}20%{opacity:.7}100%{opacity:0}}
+#reticle{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.28;pointer-events:none}
+#reticle:before,#reticle:after{content:"";position:absolute;background:var(--cyan)}#reticle:before{width:1px;height:18px;left:9px}#reticle:after{height:1px;width:18px;top:9px}
+@media(max-width:700px){#planetPanel{top:auto;bottom:105px;left:12px;width:calc(100% - 24px);padding:13px}#planetName{font-size:21px}.statgrid{gap:8px}.stat strong{font-size:11px}#description{display:none}#rightPanel{right:12px;top:80px;width:158px;padding:12px}#topbar{left:13px;right:13px;top:13px}#bottom{left:12px;right:12px;bottom:12px}#mission{max-width:46%;font-size:9px}#controls{gap:5px}#controls button{padding:9px 7px;font-size:8px}}
+
+#walkHint{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);padding:9px 14px;background:rgba(5,14,22,.75);border:1px solid var(--line);border-radius:4px;color:#b9dce2;font-size:10px;letter-spacing:.08em;display:none;pointer-events:none}
+#modeTag{position:fixed;right:26px;bottom:80px;color:#8ab9c5;font-size:9px;letter-spacing:.17em;pointer-events:none}
+@media(max-width:700px){#modeTag{right:12px;bottom:76px}#walkHint{bottom:68px;font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><div id="vignette"></div><div id="cockpit"></div>
+<div id="topbar"><div><div class="brand">ODYSSEY // DEEP VOYAGE</div><div class="subbrand">LONG-RANGE EXPLORATION VESSEL · AURORA-7</div></div><div class="status">MISSION ELAPSED &nbsp;<strong id="elapsed">DAY 001</strong><br><span id="coords">SECTOR 00 · UNCHARTED</span></div></div>
+<section id="planetPanel" class="panel"><div class="eyebrow">Current target · <span id="bodyNumber">01</span></div><h1 id="planetName">Uncharted world</h1><div id="planetType">Terrestrial planet</div><div class="rule"></div><div class="statgrid">
+<div class="stat"><label>Class</label><strong id="classStat">—</strong></div><div class="stat"><label>Diameter</label><strong id="diameterStat">—</strong></div>
+<div class="stat"><label>Temperature</label><strong id="tempStat">—</strong></div><div class="stat"><label>Gravity</label><strong id="gravityStat">—</strong></div>
+<div class="stat"><label>Atmosphere</label><strong id="atmoStat">—</strong></div><div class="stat"><label>Water</label><strong id="waterStat">—</strong></div>
+</div><div id="description">A distant world waits beyond the viewport.</div></section>
+<section id="rightPanel" class="panel"><div class="panelTitle">SHIP SYSTEMS</div><div class="actions">
+<button class="primary" id="scanBtn">◉ &nbsp; Scan target</button>
+<button id="nameBtn">✎ &nbsp; Name discovery</button>
+<button id="saveBtn" class="gold">＋ &nbsp; Save to atlas</button>
+<button id="catalogueBtn">▤ &nbsp; Discovery atlas</button>
+<button id="shipInteriorBtn">⌂ &nbsp; Walk ship</button>
+<button id="landBtn" class="gold">↓ &nbsp; Land on world</button>
+<button id="nextBtn">→ &nbsp; Next system</button>
+</div><div class="smallnote">Drag to look around the observation window. Select a saved world in your atlas to revisit it.</div></section>
+<div id="bottom"><div id="mission"><b>EXPLORATION LOG</b><br><span id="logText">Long-range survey underway. No known charts in this sector.</span></div><div id="controls"><button id="prevBtn">← Previous</button><button id="homeBtn">Orbit view</button><button id="takeoffBtn" style="display:none">↑ Take off</button></div></div>
+<div id="reticle"></div><div id="walkHint">WASD / ARROWS MOVE · DRAG TO LOOK · E USE DESK</div><div id="modeTag">ORBITAL OBSERVATION</div><div id="scanline"></div><div id="toast"></div>
+<div id="profile" class="panel"><div class="eyebrow">Aurora-7 · Crew registration</div><h2>Welcome aboard.</h2><p>Your voyage begins beyond the mapped frontier. Register your explorer name. Your discoveries and name are saved on this device.</p><label class="eyebrow" for="playerInput">EXPLORER NAME</label><input id="playerInput" maxlength="24" placeholder="Enter your name" autocomplete="off"><button class="primary" id="startBtn" style="width:100%">Begin voyage →</button></div>
+<div id="deskPanel" class="panel" style="display:none;position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 28px));max-height:78vh;overflow:auto;padding:22px">
+<div class="eyebrow">Aurora-7 · Navigation terminal</div><h2 style="font:25px Georgia,serif;font-weight:400;margin:8px 0">Captain's desk</h2>
+<p style="font-size:11px;color:#9eb3bd;line-height:1.6">Your voyage records, survey notes and current planetary intelligence.</p>
+<div class="rule"></div><div id="deskCurrent"></div><div class="rule"></div><div class="panelTitle">VOYAGE ARCHIVE</div><div id="deskArchive"></div>
+<button id="closeDesk" style="margin-top:15px">Close terminal</button></div>
+<div id="travelMessage" class="panel" style="display:none;position:fixed;z-index:3;left:50%;top:68%;transform:translate(-50%,-50%);padding:16px 22px;text-align:center;min-width:250px">
+<div class="eyebrow">Aurora-7 · Flight computer</div><div id="travelTitle" style="font:22px Georgia,serif;margin:8px 0">New planetary body detected</div><div id="travelSub" style="font-size:10px;color:#a6bbc4;letter-spacing:.1em">CLOSING DISTANCE</div></div>
+<div id="catalogue"><div id="catalogueBox" class="panel"><div id="catalogueHeader"><div><div class="eyebrow">Personal star chart</div><h2>Discovery atlas</h2></div><button id="closeCatalogue">Close ✕</button></div><div id="catalogueList"></div></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+const canvas=$('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x02050b);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,1000);camera.position.set(0,0,12);
+const ambient=new THREE.AmbientLight(0x9bb7d5,.55);scene.add(ambient);
+const keyLight=new THREE.DirectionalLight(0xffe6c6,3.2);keyLight.position.set(-7,4,8);scene.add(keyLight);
+const rimLight=new THREE.PointLight(0x397bdb,2.1,50);rimLight.position.set(5,-2,-5);scene.add(rimLight);
+const starGeo=new THREE.BufferGeometry(),starCount=2600,starPos=new Float32Array(starCount*3),starSizes=new Float32Array(starCount);
+for(let i=0;i<starCount;i++){let r=90+Math.random()*180,a=Math.random()*Math.PI*2,z=Math.random()*2-1,q=Math.sqrt(1-z*z);starPos[i*3]=r*q*Math.cos(a);starPos[i*3+1]=r*z;starPos[i*3+2]=r*q*Math.sin(a);starSizes[i]=Math.random()*1.3+.3}
+starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xc9e4ff,size:.65,sizeAttenuation:true,transparent:true,opacity:.85}));scene.add(stars);
+const planetGroup=new THREE.Group();scene.add(planetGroup);
+let current=null,bodyMesh=null,cloudMesh=null,atmosphereMesh=null,ringMesh=null,moonMesh=null,scanned=false,planetIndex=1,elapsed=1;
+let yaw=0,pitch=0,dragging=false,lastX=0,lastY=0;
+const adjectives=['Vesper','Kestrel','Aurelia','Naraka','Thalassa','Cinder','Eidolon','Morrow','Sable','Orison','Kepler','Ilyr'];
+const syllables=['a','or','en','ith','ara','os','uun','vek','ea','yr','oth','ium','ara','esh'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const types=[
+{name:'Temperate terrestrial',class:'M-class',kind:'planet',temp:[-5,32],water: [45,95],atmo:['Nitrogen-oxygen','Nitrogen-rich','Oxygen-rich'],habit:true},
+{name:'Ocean world',class:'A-class',kind:'planet',temp:[2,38],water:[75,100],atmo:['Nitrogen-oxygen','Dense water vapour'],habit:true},
+{name:'Frozen super-Earth',class:'F-class',kind:'planet',temp:[-180,-35],water:[5,65],atmo:['Thin nitrogen','Methane traces','Carbon dioxide'],habit:false},
+{name:'Desert world',class:'D-class',kind:'planet',temp:[28,86],water:[0,12],atmo:['Thin carbon dioxide','Nitrogen traces','Very thin'],habit:false},
+{name:'Volcanic world',class:'V-class',kind:'planet',temp:[180,620],water:[0,2],atmo:['Sulphur dioxide','Toxic volcanic gases'],habit:false},
+{name:'Gas giant',class:'J-class',kind:'planet',temp:[-160,40],water:[0,0],atmo:['Hydrogen / helium'],habit:false},
+{name:'Toxic cloud world',class:'T-class',kind:'planet',temp:[-40,90],water:[0,20],atmo:['Ammonia-rich','Carbon dioxide','Chlorine traces'],habit:false},
+{name:'Twilight world',class:'L-class',kind:'planet',temp:[-35,18],water:[12,55],atmo:['Thin nitrogen-oxygen','Carbon dioxide'],habit:true},
+{name:'Lava moon',class:'M-class',kind:'moon',temp:[250,900],water:[0,0],atmo:['Trace sulphur','No stable atmosphere'],habit:false},
+{name:'Icy moon',class:'I-class',kind:'moon',temp:[-230,-80],water:[70,100],atmo:['Trace oxygen','Thin nitrogen'],habit:false},
+{name:'Garden moon',class:'G-class',kind:'moon',temp:[-8,27],water:[50,92],atmo:['Nitrogen-oxygen'],habit:true},
+{name:'Barren moon',class:'B-class',kind:'moon',temp:[-120,115],water:[0,8],atmo:['Negligible'],habit:false}
+];
+function makeTexture(type,seed){
+ const c=document.createElement('canvas');c.width=1024;c.height=512;const ctx=c.getContext('2d');
+ let base,colors;
+ if(type.name.includes('Ocean')){base='#092b4d';colors=['#0c5270','#167c87','#a5b88b','#d6d1a2']}
+ else if(type.name.includes('Frozen')||type.name.includes('Icy')){base='#536b7d';colors=['#a5c4d2','#e1e9e9','#728d9e','#f4f5ef']}
+ else if(type.name.includes('Desert')){base='#9b6137';colors=['#c58a51','#e0b778','#794a35','#d2a16a']}
+ else if(type.name.includes('Volcanic')||type.name.includes('Lava')){base='#261c20';colors=['#8c3524','#d66b27','#edaa46','#17151c']}
+ else if(type.name.includes('Gas')){base='#b58c5b';colors=['#e0c49a','#98724e','#c7a779','#795d52']}
+ else if(type.name.includes('Garden')||type.name.includes('Temperate')||type.name.includes('Twilight')){base='#17465a';colors=['#347d61','#8b9b61','#b4a16c','#214f77']}
+ else if(type.name.includes('Toxic')){base='#615a37';colors=['#a0a34e','#9b6b43','#3c5a4d','#c3a04d']}
+ else{base='#595c62';colors=['#858b91','#3d4149','#a1a09a','#5c5550']}
+ ctx.fillStyle=base;ctx.fillRect(0,0,c.width,c.height);
+ let rnd=seed;const random=()=>{rnd=(rnd*1664525+1013904223)>>>0;return rnd/4294967296};
+ // Layered irregular continent/terrain patches, softly blurred at their edges.
+ for(let layer=0;layer<5;layer++){for(let i=0;i<90;i++){let x=random()*c.width,y=random()*c.height,rx=18+random()*100,ry=8+random()*45;ctx.beginPath();ctx.ellipse(x,y,rx,ry,random()*Math.PI,0,Math.PI*2);ctx.fillStyle=colors[Math.floor(random()*colors.length)];ctx.globalAlpha=.12+random()*.23;ctx.fill();}}
+ ctx.globalAlpha=1;
+ if(type.name.includes('Gas')){for(let y=0;y<512;y+=rand(8,20)){ctx.fillStyle=colors[Math.floor(random()*colors.length)];ctx.globalAlpha=.18+random()*.22;ctx.fillRect(0,y,1024,rand(3,14));}ctx.globalAlpha=1}
+ // Fine grain for a less synthetic surface.
+ const img=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<img.data.length;i+=4){let n=(random()-.5)*18;img.data[i]=clamp(img.data[i]+n,0,255);img.data[i+1]=clamp(img.data[i+1]+n,0,255);img.data[i+2]=clamp(img.data[i+2]+n,0,255)}ctx.putImageData(img,0,0);
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
+}
+function clearPlanet(){while(planetGroup.children.length){const o=planetGroup.children.pop();if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}}bodyMesh=cloudMesh=atmosphereMesh=ringMesh=moonMesh=null}
+function generatePlanet(saved=null){
+ clearPlanet();scanned=!!(saved&&saved.scanned);
+ const type=saved?.typeData||pick(types);const seed=saved?.seed??Math.floor(Math.random()*99999999);
+ const isGas=type.name.includes('Gas');const radius=saved?.radius||rand(1.45,2.35);
+ const name=saved?.name||`${pick(adjectives)} ${pick(syllables).toUpperCase()}-${Math.floor(rand(11,990))}`;
+ const temp=saved?.temp??Math.round(rand(type.temp[0],type.temp[1]));
+ const water=saved?.water??Math.round(rand(type.water[0],type.water[1]));
+ const atmosphere=saved?.atmosphere||pick(type.atmo);
+ const gravity=saved?.gravity??(isGas?rand(1.8,3.2):rand(.25,2.1));
+ const diameter=saved?.diameter??Math.round(radius*5200);
+ const hasRings=saved?.hasRings??(isGas?Math.random()<.75:Math.random()<.12);
+ const hasClouds=saved?.hasClouds??(water>25||isGas);
+ current={id:saved?.id||`${seed}-${Date.now()}`,name,typeData:type,seed,radius,temp,water,atmosphere,gravity,diameter,hasRings,hasClouds,scanned,kind:type.kind};
+ const geo=new THREE.SphereGeometry(radius,96,64);
+ const mat=new THREE.MeshStandardMaterial({map:makeTexture(type,seed),roughness:isGas?.86:.95,metalness:.02});
+ bodyMesh=new THREE.Mesh(geo,mat);planetGroup.add(bodyMesh);
+ if(hasClouds){const cloud=new THREE.Mesh(new THREE.SphereGeometry(radius*1.012,72,48),new THREE.MeshStandardMaterial({color:0xd9e8ed,transparent:true,opacity:isGas?.14:.12,roughness:1,wireframe:false}));cloud.scale.set(1,1,.99);planetGroup.add(cloud);cloudMesh=cloud}
+ const atm=new THREE.Mesh(new THREE.SphereGeometry(radius*1.075,64,48),new THREE.MeshBasicMaterial({color:type.habit?0x66c7df:(temp>100?0xe77b49:0x9aadd1),transparent:true,opacity:.105,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));planetGroup.add(atm);atmosphereMesh=atm;
+ if(hasRings){const ring=new THREE.Mesh(new THREE.RingGeometry(radius*1.35,radius*2.15,128),new THREE.MeshStandardMaterial({color:0xbba98a,side:THREE.DoubleSide,transparent:true,opacity:.52,roughness:1}));ring.rotation.x=Math.PI/2.35;ring.rotation.y=.18;planetGroup.add(ring);ringMesh=ring}
+ if(type.kind==='planet'&&Math.random()<.48){const m=new THREE.Mesh(new THREE.SphereGeometry(radius*.16,32,24),new THREE.MeshStandardMaterial({color:0x77899c,roughness:1}));m.position.set(radius*2.4,radius*.7,-radius*.5);planetGroup.add(m);moonMesh=m}
+ planetGroup.position.set(.5,.1,0);planetGroup.rotation.set(.15,.1,0);
+ const scale=isGas?1.9:1.75;planetGroup.scale.setScalar(scale);
+ camera.position.set(0,0,Math.max(9,radius*4.4));camera.lookAt(0,0,0);yaw=0;pitch=0;
+ updatePanel();$('bodyNumber').textContent=String(planetIndex).padStart(2,'0');$('coords').textContent=`SECTOR ${String(Math.floor(seed%99)).padStart(2,'0')} · ${type.kind==='moon'?'MOON':'PLANET'} DETECTED`;
+ $('logText').textContent=`New ${type.kind} detected. ${scanned?'Survey data recovered from your atlas.':'Long-range sensors have a preliminary reading.'}`;
+ $('scanBtn').textContent=scanned?'✓  Scan complete':'◉  Scan target';$('saveBtn').disabled=false;
+}
+function updatePanel(){
+ $('planetName').textContent=current.name;$('planetType').textContent=current.typeData.name.toUpperCase()+ (current.kind==='moon'?' · NATURAL SATELLITE':'');
+ $('landBtn').disabled=current.typeData.name.includes('Gas');$('landBtn').textContent=current.typeData.name.includes('Gas')?'✕  No solid surface':'↓  Land on world';
+ $('classStat').textContent=current.typeData.class;$('diameterStat').textContent=`${current.diameter.toLocaleString()} km`;
+ $('tempStat').textContent=`${current.temp>0?'+':''}${current.temp} °C`;$('gravityStat').textContent=`${current.gravity.toFixed(2)} g`;
+ $('atmoStat').textContent=current.atmosphere;$('waterStat').textContent=current.water+'%';
+ $('description').textContent=current.scanned?descriptionFor(current):'Preliminary scan only. Full atmospheric and surface analysis is available after scanning this body.';
+}
+function descriptionFor(p){
+ if(p.typeData.habit&&p.water>35&&p.temp>-20&&p.temp<45)return 'Potentially habitable conditions detected. Liquid water and a relatively stable temperature range make this a high-priority world for future study. Surface life is not confirmed.';
+ if(p.typeData.name.includes('Gas'))return 'A vast gas giant with deep atmospheric bands. There is no solid surface to land on, but its moons may be worth investigating.';
+ if(p.temp>100)return 'Extreme surface temperatures and hostile conditions make this world unsuitable for known human life. Volcanic or intense greenhouse activity is possible.';
+ if(p.temp< -50)return 'A deeply frozen body. Subsurface reservoirs may exist beneath the ice, but the surface environment is hostile.';
+ if(p.water<10)return 'A dry, rugged world with little accessible surface water. Mineral deposits and ancient geological formations may be of scientific interest.';
+ return 'An unusual world with a complex environment. Further robotic exploration would be needed to establish whether any regions could support life.';
+}
+function scan(){if(scanned){toast('Survey data already complete');return}scanned=true;current.scanned=true;updatePanel();$('scanBtn').textContent='✓  Scan complete';$('logText').textContent='Deep scan complete. Atmospheric composition, gravity and surface conditions updated.';$('scanline').classList.remove('active');void $('scanline').offsetWidth;$('scanline').classList.add('active');toast('DEEP SCAN COMPLETE');}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function saveState(){localStorage.setItem('odyssey_save',JSON.stringify({player:localStorage.getItem('odyssey_player')||'',catalogue:JSON.parse(localStorage.getItem('odyssey_catalogue')||'[]'),elapsed,planetIndex}))}
+function catalogue(){return JSON.parse(localStorage.getItem('odyssey_catalogue')||'[]')}
+function savePlanet(){
+ if(!scanned){toast('Complete a deep scan before archiving');return}
+ const list=catalogue();if(list.some(p=>p.id===current.id)){toast('Already in your atlas');return}
+ list.unshift({...current,scanned:true});localStorage.setItem('odyssey_catalogue',JSON.stringify(list));toast('DISCOVERY ARCHIVED');$('saveBtn').textContent='✓  Saved to atlas';$('logText').textContent=`${current.name} added to your personal star chart.`;renderCatalogue();
+}
+function renderCatalogue(){const list=catalogue();const el=$('catalogueList');el.innerHTML='';if(!list.length){el.innerHTML='<div class="empty">No discoveries yet. Scan a world and save it to build your atlas.</div>';return}
+ list.forEach((p,i)=>{const row=document.createElement('div');row.className='savedItem';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=`${p.typeData.name.toUpperCase()} · ${p.diameter.toLocaleString()} KM · ${p.temp} °C`;info.append(strong,small);const acts=document.createElement('div');acts.className='itemActions';const visit=document.createElement('button');visit.className='primary';visit.textContent='VISIT';visit.onclick=()=>{planetIndex++;generatePlanet(p);$('saveBtn').textContent='✓  Saved to atlas';$('catalogue').style.display='none';toast('RETURNING TO '+p.name.toUpperCase())};const del=document.createElement('button');del.textContent='✕';del.title='Remove from atlas';del.onclick=()=>{const next=catalogue().filter(x=>x.id!==p.id);localStorage.setItem('odyssey_catalogue',JSON.stringify(next));renderCatalogue()};acts.append(visit,del);row.append(info,acts);el.append(row)})}
+function newSystem(){elapsed+=Math.floor(rand(2,9));planetIndex++;saveState();generatePlanet();$('saveBtn').textContent='＋  Save to atlas';$('elapsed').textContent=`DAY ${String(elapsed).padStart(3,'0')}`;toast('NEW SYSTEM ENTERED')}
+function namePlanet(){const n=prompt('Enter a name for this discovery:',current.name);if(n&&n.trim()){current.name=n.trim().slice(0,32);updatePanel();const list=catalogue();const item=list.find(p=>p.id===current.id);if(item){item.name=current.name;localStorage.setItem('odyssey_catalogue',JSON.stringify(list))}toast('DISCOVERY RENAMED')}}
+$('scanBtn').onclick=scan;$('saveBtn').onclick=savePlanet;$('nextBtn').onclick=newSystem;$('prevBtn').onclick=()=>toast('No earlier uncharted system in this flight log');$('homeBtn').onclick=()=>{yaw=0;pitch=0;camera.position.set(0,0,Math.max(9,current.radius*4.4));camera.lookAt(0,0,0);toast('OBSERVATION VIEW RESET')};
+$('nameBtn').onclick=namePlanet;$('catalogueBtn').onclick=()=>{$('catalogue').style.display='flex';renderCatalogue()};$('closeCatalogue').onclick=()=>$('catalogue').style.display='none';
+$('startBtn').onclick=()=>{const name=$('playerInput').value.trim()||'Explorer';localStorage.setItem('odyssey_player',name);$('profile').style.display='none';$('logText').textContent=`Explorer ${name} registered. The Aurora-7 leaves mapped space behind.`;toast(`WELCOME ABOARD, ${name.toUpperCase()}`);};
+$('playerInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('startBtn').click()});
+const storedName=localStorage.getItem('odyssey_player');if(storedName){$('profile').style.display='none';$('playerInput').value=storedName}
+const stored=JSON.parse(localStorage.getItem('odyssey_save')||'null');if(stored){elapsed=stored.elapsed||1;planetIndex=stored.planetIndex||1}
+$('elapsed').textContent=`DAY ${String(elapsed).padStart(3,'0')}`;
+generatePlanet();
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw+=dx*.004;pitch=clamp(pitch+dy*.003,-.8,.8)});
+canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{camera.position.z=clamp(camera.position.z+e.deltaY*.008,5,24)},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(bodyMesh){planetGroup.rotation.y+=.0009;planetGroup.rotation.x=pitch*.012;planetGroup.rotation.z=yaw*.012;if(cloudMesh)cloudMesh.rotation.y+=.00018;if(ringMesh)ringMesh.rotation.z+=.00012}
+stars.rotation.y=t*.0007;renderer.render(scene,camera)}
+
+animate();
+
+// --- Ship interior, planetary landing and cinematic inter-system travel ---
+let mode='orbit', interiorGroup=null, shipExterior=null, surfaceGroup=null, travelState=null;
+let walkKeys={}, lookYaw=0, lookPitch=0, lastLookX=0, lastLookY=0, looking=false;
+const originalPlanetScale=new THREE.Vector3(1,1,1);
+function mat(color,roughness=.7,metalness=.15,extra={}){return new THREE.MeshStandardMaterial({color,roughness,metalness,...extra})}
+function addBox(parent,w,h,d,x,y,z,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
+function buildInterior(){
+ if(interiorGroup)return interiorGroup;
+ interiorGroup=new THREE.Group();scene.add(interiorGroup);
+ const wall=mat(0x263643,.82,.35), dark=mat(0x101b25,.68,.45), floor=mat(0x1c2a33,.88,.25), trim=mat(0x6a8993,.42,.7), glow=new THREE.MeshStandardMaterial({color:0x4ac6d5,emissive:0x167b91,emissiveIntensity:1.3,roughness:.4});
+ addBox(interiorGroup,12,.35,18,0,-.25,0,floor);
+ addBox(interiorGroup,12,.35,18,0,6.1,0,dark);
+ addBox(interiorGroup,.35,6.2,18,-6,2.8,0,wall);addBox(interiorGroup,.35,6.2,18,6,2.8,0,wall);
+ addBox(interiorGroup,12,6.2,.35,0,2.8,9,wall);
+ // Forward panoramic observation window and structural frame.
+ addBox(interiorGroup,12,6.2,.35,0,2.8,-9,wall);
+ addBox(interiorGroup,9.3,4.7,.08,0,3.15,-8.78,mat(0x07141e,.25,.5,{transparent:true,opacity:.18}));
+ for(const [x,y,w,h] of [[-4.9,3.1,.22,5.1],[4.9,3.1,.22,5.1],[0,.65,10,.2],[0,5.55,10,.2]])addBox(interiorGroup,w,h,.28,x,y,-8.65,trim);
+ // Ceiling strips and floor guide lights.
+ for(let x of [-4.7,4.7]){addBox(interiorGroup,.06,.05,14,x,5.82,0,glow);for(let z=-6;z<7;z+=2.5)addBox(interiorGroup,.08,.04,.5,x,.02,z,glow)}
+ // Captain's desk with sloped holographic displays.
+ const desk=new THREE.Group();desk.position.set(0,0,1.3);interiorGroup.add(desk);
+ addBox(desk,4.6,.24,1.7,0,1.05,0,dark);
+ for(let x of [-1.85,1.85])addBox(desk,.16,1.05,.16,x,.48,.58,trim);
+ addBox(desk,4.35,.08,1.45,0,1.2,0,trim);
+ const screenMat=new THREE.MeshStandardMaterial({color:0x0b2633,emissive:0x0d5368,emissiveIntensity:.8,metalness:.2,roughness:.35});
+ const screen=addBox(desk,2.1,.06,.9,0,1.43,-.1,screenMat);screen.rotation.x=-.22;
+ for(let x of [-1.35,1.35]){const s=addBox(desk,.85,.05,.62,x,1.4,-.08,screenMat);s.rotation.x=-.25}
+ for(let i=0;i<8;i++)addBox(desk,.22,.025,.08,-1.5+i*.42,1.34,.57,glow);
+ // Pilot chair and side consoles.
+ const chair=addBox(interiorGroup,1.25,1.5,1.1,0,.8,3.8,dark);chair.rotation.x=-.08;
+ for(let side of [-1,1]){addBox(interiorGroup,1.05,1.05,3.2,side*4.9,1.05,-1, dark);for(let j=0;j<4;j++)addBox(interiorGroup,.65,.045,.38,side*4.9,1.62,-2.2+j*.7,glow)}
+ // Wall bulkhead lights and door detail.
+ for(let x of [-5.7,5.7])addBox(interiorGroup,.08,3.8,.08,x,2.8,7.8,glow);
+ return interiorGroup;
+}
+function buildExterior(){
+ if(shipExterior)return shipExterior;
+ shipExterior=new THREE.Group();scene.add(shipExterior);
+ const hull=mat(0x9caeb5,.48,.72), darkHull=mat(0x293d4b,.58,.7), engine=new THREE.MeshStandardMaterial({color:0x59d9f4,emissive:0x167fba,emissiveIntensity:2});
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.52,.9,7.8,12),hull);body.rotation.x=Math.PI/2;shipExterior.add(body);
+ const nose=new THREE.Mesh(new THREE.ConeGeometry(.53,2.4,12),hull);nose.rotation.x=-Math.PI/2;nose.position.z=-5;shipExterior.add(nose);
+ for(let side of [-1,1]){const wing=addBox(shipExterior,4.2,.18,2.3,side*1.9,.05,1.6,darkHull);wing.rotation.y=side*.16;const pod=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,2.2,12),darkHull);pod.rotation.x=Math.PI/2;pod.position.set(side*2.7,0,3.3);shipExterior.add(pod);const flame=new THREE.Mesh(new THREE.CylinderGeometry(.24,.34,.8,12),engine);flame.rotation.x=Math.PI/2;flame.position.set(side*2.7,0,4.65);shipExterior.add(flame)}
+ for(let i=0;i<5;i++){const w=addBox(shipExterior,.12,.55,.12,-.45+i*.22,.6,-1.3,engine);w.rotation.z=.2}
+ return shipExterior;
+}
+function clearSurface(){if(surfaceGroup){scene.remove(surfaceGroup);surfaceGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});surfaceGroup=null}}
+function terrainHeight(x,z){return Math.sin(x*.12)*.55+Math.cos(z*.16)*.42+Math.sin((x+z)*.08)*.35+Math.sin(x*.42+z*.2)*.12}
+function buildSurface(){
+ clearSurface();surfaceGroup=new THREE.Group();scene.add(surfaceGroup);
+ const t=current.typeData.name.toLowerCase();let groundColor=0x8d7558,rockColor=0x665b52,skyColor=0x1d2634;
+ if(t.includes('ocean')){groundColor=0x627d73;rockColor=0x4d615d;skyColor=0x214a69}
+ if(t.includes('frozen')||t.includes('icy')){groundColor=0xc4d2d7;rockColor=0x81949e;skyColor=0x647b91}
+ if(t.includes('desert')){groundColor=0xb18a5a;rockColor=0x785a40;skyColor=0x9a694c}
+ if(t.includes('volcanic')||t.includes('lava')){groundColor=0x3a3030;rockColor=0x211c20;skyColor=0x4d2826}
+ if(t.includes('gas')){groundColor=0x6c6558;rockColor=0x4c4942;skyColor=0x927c62}
+ scene.background=new THREE.Color(skyColor);
+ const geo=new THREE.PlaneGeometry(120,120,120,120);geo.rotateX(-Math.PI/2);
+ const pos=geo.attributes.position;const colors=[];const c=new THREE.Color(groundColor),low=new THREE.Color(rockColor);
+ for(let i=0;i<pos.count;i++){let x=pos.getX(i),z=pos.getZ(i),h=terrainHeight(x,z);pos.setY(i,h);const cc=c.clone().lerp(low,clamp((h+.5)/2,0,1)*.7);colors.push(cc.r,cc.g,cc.b)}
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
+ const ground=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));surfaceGroup.add(ground);
+ const rockMat=mat(rockColor,.98,0);
+ for(let i=0;i<90;i++){let x=rand(-45,45),z=rand(-45,45),r=rand(.18,1.1);if(Math.abs(x)<4&&z>0&&z<12)continue;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(r,1),rockMat);rock.position.set(x,terrainHeight(x,z)+r*.45,z);rock.rotation.set(rand(0,3),rand(0,3),rand(0,3));rock.scale.set(1,rand(.45,1.1),rand(.7,1.4));surfaceGroup.add(rock)}
+ // A few distant ridges give the horizon scale.
+ for(let i=0;i<14;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(rand(3,8),rand(5,13),5),rockMat);m.position.set(rand(-55,55),-1, -rand(42,65));surfaceGroup.add(m)}
+ const sun=new THREE.DirectionalLight(0xffdfb1,2.4);sun.position.set(-25,30,20);surfaceGroup.add(sun);
+ camera.position.set(0,terrainHeight(0,8)+1.7,8);lookYaw=0;lookPitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,camera.position.y,-5);
+}
+function setMode(m){
+ mode=m;const isWalk=m==='interior'||m==='surface';
+ $('walkHint').style.display=isWalk?'block':'none';
+ $('shipInteriorBtn').textContent=m==='interior'?'✓ Ship interior':'⌂ Walk ship';
+ $('landBtn').style.display=m==='orbit'?'block':'none';
+ $('takeoffBtn').style.display=m==='surface'?'block':'none';
+ $('modeTag').textContent=({orbit:'ORBITAL OBSERVATION',interior:'AURORA-7 · INTERNAL DECK',surface:'PLANETARY SURFACE',travel:'INTERSTELLAR TRANSIT',landing:'DESCENT IN PROGRESS'})[m]||'';
+ $('planetPanel').style.display=m==='interior'||m==='surface'?'none':'block';
+ $('rightPanel').style.display=m==='interior'||m==='surface'?'none':'block';
+ $('controls').style.display=m==='interior'||m==='surface'?'none':'flex';
+ $('mission').style.display=m==='interior'||m==='surface'?'none':'block';
+}
+function enterInterior(){
+ buildInterior();buildExterior();shipExterior.visible=false;interiorGroup.visible=true;clearSurface();planetGroup.visible=true;
+ planetGroup.position.set(0,2.8,-20);planetGroup.scale.setScalar(.78);planetGroup.rotation.set(.1,.2,0);
+ camera.position.set(0,1.7,5.5);lookYaw=0;lookPitch=0;camera.rotation.set(0,0,0);camera.lookAt(0,1.7,-2);
+ scene.background=new THREE.Color(0x02050b);setMode('interior');toast('SHIP INTERIOR · DECK ACCESS');
+}
+function exitInterior(){if(interiorGroup)interiorGroup.visible=false;planetGroup.position.set(.5,.1,0);planetGroup.scale.setScalar(current.typeData.name.includes('Gas')?1.9:1.75);camera.position.set(0,0,Math.max(9,current.radius*4.4));camera.lookAt(0,0,0);setMode('orbit')}
+function openDesk(){
+ $('deskCurrent').innerHTML='';const p=current;
+ const h=document.createElement('h3');h.style.cssText='font:20px Georgia,serif;margin:0 0 8px';h.textContent=p.name;
+ const d=document.createElement('div');d.style.cssText='font-size:11px;color:#a9bdc6;line-height:1.8';d.textContent=`${p.typeData.name} · ${p.typeData.class} | Diameter ${p.diameter.toLocaleString()} km | ${p.temp} °C | Gravity ${p.gravity.toFixed(2)} g | Water ${p.water}% | Atmosphere: ${p.atmosphere}. ${p.scanned?descriptionFor(p):'Full scan not yet completed.'}`;
+ $('deskCurrent').append(h,d);$('deskArchive').innerHTML='';
+ const list=catalogue();if(!list.length){$('deskArchive').textContent='No archived discoveries yet.'}else list.slice(0,8).forEach(item=>{const line=document.createElement('div');line.style.cssText='padding:8px 0;border-bottom:1px solid rgba(130,218,235,.15);font-size:11px;color:#c5d6dc';line.textContent=`${item.name} — ${item.typeData.name}, ${item.temp} °C`; $('deskArchive').append(line)});
+ $('deskPanel').style.display='block';
+}
+$('closeDesk').onclick=()=>$('deskPanel').style.display='none';
+$('shipInteriorBtn').onclick=()=>mode==='interior'?exitInterior():enterInterior();
+$('takeoffBtn').onclick=()=>startTakeoff();
+function startTakeoff(){if(mode!=='surface')return;$('travelTitle').textContent='Ascending to orbit';$('travelSub').textContent='THRUSTERS ENGAGED · RETURNING TO AURORA-7';$('travelMessage').style.display='block';setMode('landing');travelState={kind:'takeoff',start:performance.now(),duration:3800};}
+$('landBtn').onclick=()=>{if(mode!=='orbit')return;if(current.typeData.name.includes('Gas')){toast('Gas giants have no solid surface to land on');return}$('travelTitle').textContent='Planetary body confirmed';$('travelSub').textContent='INITIATING DESCENT · LANDING SITE SELECTED';$('travelMessage').style.display='block';setMode('landing');travelState={kind:'landing',start:performance.now(),duration:4200};};
+$('homeBtn').onclick=()=>{if(mode==='interior')exitInterior();else{yaw=0;pitch=0;camera.position.set(0,0,Math.max(9,current.radius*4.4));camera.lookAt(0,0,0);toast('ORBITAL VIEW RESET')}};
+$('catalogueBtn').onclick=()=>{$('catalogue').style.display='flex';renderCatalogue()};
+$('closeCatalogue').onclick=()=>$('catalogue').style.display='none';
+window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;walkKeys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e'&&mode==='interior'){const dist=camera.position.distanceTo(new THREE.Vector3(0,1.2,1.3));if(dist<4.2)openDesk();else toast('Move closer to the captain’s desk')}if(e.key==='Escape'){$('deskPanel').style.display='none'}});
+window.addEventListener('keyup',e=>walkKeys[e.key.toLowerCase()]=false);
+canvas.addEventListener('pointerdown',e=>{if(mode==='interior'||mode==='surface'){looking=true;lastLookX=e.clientX;lastLookY=e.clientY}});
+window.addEventListener('pointerup',()=>looking=false);
+window.addEventListener('pointermove',e=>{if(!looking||(mode!=='interior'&&mode!=='surface'))return;const dx=e.clientX-lastLookX,dy=e.clientY-lastLookY;lastLookX=e.clientX;lastLookY=e.clientY;lookYaw-=dx*.003;lookPitch=clamp(lookPitch-dy*.0025,-1.05,1.05)});
+function enterSurface(){if(interiorGroup)interiorGroup.visible=false;if(shipExterior)shipExterior.visible=false;planetGroup.visible=false;buildSurface();setMode('surface');$('travelMessage').style.display='none';toast('LANDED · SURFACE EXPLORATION ACTIVE')}
+function startTravel(){
+ if(travelState)return;
+ if(interiorGroup)interiorGroup.visible=false;clearSurface();buildExterior();shipExterior.visible=true;
+ generatePlanet();planetGroup.visible=true;planetGroup.position.set(3,0,-75);planetGroup.scale.setScalar(.16);
+ shipExterior.position.set(-2,0,1);shipExterior.rotation.set(.08,-.2,0);shipExterior.scale.setScalar(.7);
+ camera.position.set(0,2,15);camera.lookAt(0,0,-20);
+ scene.background=new THREE.Color(0x02050b);setMode('travel');
+ $('travelTitle').textContent='Planetary body detected';$('travelSub').textContent='LONG-RANGE SENSORS · CLOSING DISTANCE';$('travelMessage').style.display='block';
+ travelState={kind:'travel',start:performance.now(),duration:8500};
+}
+function tickModes(){
+ requestAnimationFrame(tickModes);
+ if(mode==='interior'||mode==='surface'){
+  const speed=walkKeys.shift?0.035:.075;let forward=0,side=0;
+  if(walkKeys.w||walkKeys.arrowup)forward+=1;if(walkKeys.s||walkKeys.arrowdown)forward-=1;
+  if(walkKeys.a||walkKeys.arrowleft)side-=1;if(walkKeys.d||walkKeys.arrowright)side+=1;
+  const dir=new THREE.Vector3(-Math.sin(lookYaw),0,-Math.cos(lookYaw));const right=new THREE.Vector3(Math.cos(lookYaw),0,-Math.sin(lookYaw));
+  camera.position.addScaledVector(dir,forward*speed);camera.position.addScaledVector(right,side*speed);
+  if(mode==='interior'){camera.position.x=clamp(camera.position.x,-5.35,5.35);camera.position.z=clamp(camera.position.z,-7.7,8.2);camera.position.y=clamp(camera.position.y,1.25,4.9)}
+  else{camera.position.x=clamp(camera.position.x,-55,55);camera.position.z=clamp(camera.position.z,-55,55);camera.position.y=terrainHeight(camera.position.x,camera.position.z)+1.7}
+  camera.rotation.order='YXZ';camera.rotation.y=lookYaw;camera.rotation.x=lookPitch;
+ }
+ if(travelState){
+  const q=clamp((performance.now()-travelState.start)/travelState.duration,0,1);
+  if(travelState.kind==='travel'){
+   const ease=q*q*(3-2*q);planetGroup.position.set(3-ease*2,0,-75+ease*61);planetGroup.scale.setScalar(.16+ease*1.25);shipExterior.position.set(-2+ease*1.2,Math.sin(q*Math.PI)*.15,1+ease*2);shipExterior.rotation.y=-.2+q*.16;
+   camera.lookAt(0,0,-24+ease*13);
+   if(q>.45)$('travelSub').textContent='PLANETARY BODY DETECTED · SPECTRAL ANALYSIS';
+   if(q>.78)$('travelSub').textContent='ORBIT INSERTION · APPROACH COMPLETE';
+   if(q>=1){travelState=null;shipExterior.visible=false;planetGroup.position.set(.5,.1,0);planetGroup.scale.setScalar(current.typeData.name.includes('Gas')?1.9:1.75);camera.position.set(0,0,Math.max(9,current.radius*4.4));camera.lookAt(0,0,0);$('travelMessage').style.display='none';setMode('orbit');$('saveBtn').textContent='＋  Save to atlas';$('elapsed').textContent=`DAY ${String(elapsed).padStart(3,'0')}`;toast('ORBIT INSERTION COMPLETE')}
+  }else if(travelState.kind==='landing'||travelState.kind==='takeoff'){
+   if(q>=1){const kind=travelState.kind;travelState=null;if(kind==='landing')enterSurface();else{ $('travelMessage').style.display='none';if(interiorGroup)interiorGroup.visible=false;scene.background=new THREE.Color(0x02050b);planetGroup.visible=true;planetGroup.position.set(.5,.1,0);planetGroup.scale.setScalar(current.typeData.name.includes('Gas')?1.9:1.75);camera.position.set(0,0,Math.max(9,current.radius*4.4));camera.lookAt(0,0,0);setMode('orbit');toast('DOCKING COMPLETE · BACK IN ORBIT')}}}
+ }
+}
+tickModes();
+// Replace instant system hopping with a cinematic voyage sequence.
+const originalNextHandler=$('nextBtn').onclick;
+$('nextBtn').onclick=()=>{elapsed+=Math.floor(rand(4,12));planetIndex++;saveState();startTravel()};
+$('prevBtn').onclick=()=>toast('No earlier uncharted system in this flight log');
+
+</script>
+</body></html>
