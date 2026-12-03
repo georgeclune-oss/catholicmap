@@ -345,7 +345,9 @@ setInterval(() => {
 </section>
 <!-- CONTACT SECTION -->
 
-<section class="section" style="background:#f8f8f8;">
+<!-- CONTACT SECTION -->
+
+<section class="section" style="background:#e4d89a;">
     <div class="container">
 
         <h2 class="section-title">
@@ -355,21 +357,23 @@ setInterval(() => {
         <div style="
             max-width:700px;
             margin:auto;
-            background:fff9e6;
+            background:#fff9e6;
             padding:40px;
             border-radius:15px;
             box-shadow:0 5px 15px rgba(0,0,0,.08);
         ">
 
-            <p style="text-align:center; margin-bottom:30px;">
+            <p style="
+                text-align:center;
+                margin-bottom:30px;
+                line-height:1.8;
+            ">
                 Found an error, missing church, incorrect parish information,
-                or simply want to get in touch? Send a message below.
+                or simply want to get in touch? Send a message below and I
+                will do my best to respond as soon as possible.
             </p>
 
-            <form
-                action="https://formspree.io/f/xjyrbwdk"
-                method="POST"
-            >
+            <form action="https://formspree.io/f/xjyrbwdk" method="POST">
 
                 <input
                     type="text"
@@ -382,13 +386,14 @@ setInterval(() => {
                         margin-bottom:15px;
                         border:1px solid #ddd;
                         border-radius:8px;
+                        font-family:Montserrat,sans-serif;
                     "
                 >
 
                 <input
                     type="email"
                     name="email"
-                    placeholder="Your Email"
+                    placeholder="Your Email Address"
                     required
                     style="
                         width:100%;
@@ -396,6 +401,7 @@ setInterval(() => {
                         margin-bottom:15px;
                         border:1px solid #ddd;
                         border-radius:8px;
+                        font-family:Montserrat,sans-serif;
                     "
                 >
 
@@ -411,23 +417,36 @@ setInterval(() => {
                         border:1px solid #ddd;
                         border-radius:8px;
                         resize:vertical;
+                        font-family:Montserrat,sans-serif;
                     "
                 ></textarea>
 
-                <button
-                    type="submit"
-                    style="
-                        background:#fff9e6;
-                        color:black;
-                        border:none;
-                        padding:15px 35px;
-                        border-radius:10px;
-                        font-weight:700;
-                        cursor:pointer;
-                    "
+                <input
+                    type="hidden"
+                    name="_subject"
+                    value="Catholic Churches of Ireland Contact Form"
                 >
-                    Send Message
-                </button>
+
+                <div style="text-align:center;">
+
+                    <button
+                        type="submit"
+                        style="
+                            background:#D5BE69;
+                            color:black;
+                            border:none;
+                            padding:15px 35px;
+                            border-radius:10px;
+                            font-weight:700;
+                            font-size:1rem;
+                            cursor:pointer;
+                            transition:.2s;
+                        "
+                    >
+                        Send Message
+                    </button>
+
+                </div>
 
             </form>
 
