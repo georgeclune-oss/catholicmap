@@ -323,62 +323,57 @@ function getMarkerOutline(feature, state) {
 map.createPane('pane_Churches_3');
 map.getPane('pane_Churches_3').style.zIndex = 403;
 map.getPane('pane_Churches_3').style['mix-blend-mode'] = 'normal';
-// =======================================-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-// MANUALLY ADDED CATHOLIC CHURCHES
-// =======================================------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// ==========================================
+// MANUALLY ADDED CHURCHES
+// ==========================================
 
 json_Churches_3.features.push(
-
-    // STAR OF THE SEA
     {
-        "type": "Feature",
-        "properties": {
-            "fid": "manual_1",
-            "name": "Star of the Sea",
-            "parish_min": "Kilbride-Barndarrig-Brittas Bay",
-            "diocese_min": "Dublin"
+        type: "Feature",
+        properties: {
+            fid: "manual_1",
+            name: "Star of the Sea",
+            parish_min: "Kilbride-Barndarrig-Brittas Bay",
+            diocese_min: "Dublin"
         },
-        "geometry": {
-            "type": "Point",
-            "coordinates": [-6.050639, 52.902139]
+        geometry: {
+            type: "Point",
+            coordinates: [-6.050639, 52.902139]
         }
     },
 
-    // CHURCH OF THE INCARNATION
     {
-        "type": "Feature",
-        "properties": {
-            "fid": "manual_2",
-            "name": "Church of the Incarnation",
-            "parish_min": "Saint Mark's",
-            "diocese_min": "Dublin"
+        type: "Feature",
+        properties: {
+            fid: "manual_2",
+            name: "Church of the Incarnation",
+            parish_min: "Saint Mark's",
+            diocese_min: "Dublin"
         },
-        "geometry": {
-            "type": "Point",
-            "coordinates": [-6.3917357, 53.2915888]
+        geometry: {
+            type: "Point",
+            coordinates: [-6.3917357, 53.2915888]
         }
     },
 
-    // CHURCH OF THE TRANSFIGURATION
     {
-        "type": "Feature",
-        "properties": {
-            "fid": "manual_3",
-            "name": "Church of the Transfiguration",
-            "parish_min": "Bawnogue",
-            "diocese_min": "Dublin"
+        type: "Feature",
+        properties: {
+            fid: "manual_3",
+            name: "Church of the Transfiguration",
+            parish_min: "Bawnogue",
+            diocese_min: "Dublin"
         },
-        "geometry": {
-            "type": "Point",
-            "coordinates": [-6.411628, 53.3250351]
+        geometry: {
+            type: "Point",
+            coordinates: [-6.411628, 53.3250351]
         }
     }
-
 );
 
-// =======================================--------------------------------------------------------------------------------------------------------------
+// ==========================================
 // END OF MANUALLY ADDED CHURCHES
-// =======================================---------------------------------------------------------------------------------------------------------------------------------------------------------
+// ==========================================
 var layer_Churches_3 = new L.geoJson(json_Churches_3, {
     attribution: '',
     interactive: true,
