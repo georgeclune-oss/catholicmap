@@ -444,12 +444,16 @@ var layer_Churches_3 = new L.geoJson(json_Churches_3, {
                             : "Mark as visited";
                 };
 
-                // Directions
-                document.getElementById("directionsBtn").onclick = () => {
-                    let lat = feature.geometry.coordinates[1];
-                    let lng = feature.geometry.coordinates[0];
-                    window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`);
-                };
+              // Directions
+document.getElementById("directionsBtn").onclick = () => {
+    let lat = feature.geometry.coordinates[1];
+    let lng = feature.geometry.coordinates[0];
+
+    window.open(
+        `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+        "_blank"
+    );
+};
 
                 // Slide panel up
                 document.getElementById("infoPanel").style.bottom = "0px";
